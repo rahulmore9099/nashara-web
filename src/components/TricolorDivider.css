@@ -1,0 +1,54 @@
+.tricolor-divider {
+  display: flex;
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+}
+
+.tc-band {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer sweep animation */
+.tc-band::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation: shimmer 2.8s ease-in-out infinite;
+}
+
+.tc-saffron-band {
+  background: #FF9933;
+}
+.tc-saffron-band::after {
+  animation-delay: 0s;
+}
+
+.tc-white-band {
+  background: #f0f0f0;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.tc-white-band::after {
+  animation-delay: 0.15s;
+  background: linear-gradient(90deg, transparent, rgba(180,180,180,0.5), transparent);
+}
+
+.tc-green-band {
+  background: #138808;
+}
+.tc-green-band::after {
+  animation-delay: 0.3s;
+}
+
+@keyframes shimmer {
+  0%   { left: -100%; }
+  60%  { left: 150%; }
+  100% { left: 150%; }
+}
